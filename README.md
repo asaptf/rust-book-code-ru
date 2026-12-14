@@ -1,0 +1,36 @@
+# Код к книге «Rust для эпохи агентов»
+
+[![CI](https://github.com/asaptf/rust-book-code-ru/actions/workflows/ci.yml/badge.svg)](https://github.com/asaptf/rust-book-code-ru/actions/workflows/ci.yml)
+
+Все примеры из книги Андрея Сапунова. Каждый пример собирается и проходит тесты
+на Linux, macOS и Windows: это проверяет CI при каждом изменении.
+
+## Как запустить
+
+Нужен Rust, установленный через rustup (глава 1). Версия компилятора зафиксирована
+в `rust-toolchain.toml`, rustup поставит её сам при первом запуске.
+
+```bash
+git clone https://github.com/asaptf/rust-book-code-ru.git
+cd rust-book-code-ru
+cargo run -p ferris-walk      # запустить один пример
+cargo test --workspace        # все тесты
+cargo clippy --workspace      # линтер
+```
+
+## Примеры по главам
+
+| Глава | Папка | Что внутри |
+|---|---|---|
+| 1. Рабочее место | `ferris-walk` | Первый проект: проверяем установку |
+| 2. Редактор, который знает Rust | `ferris-walk` | Тот же проект: подсказки типов, тесты и отладчик в IDE |
+
+## Как устроен репозиторий
+
+- Один Cargo workspace: `Cargo.toml` в корне перечисляет все примеры, общая папка
+  `target/` лежит рядом с ним.
+- Общие правила линтеров заданы в `[workspace.lints]` корневого `Cargo.toml`.
+- `rust-toolchain.toml` — версия компилятора, `rustfmt.toml` — настройки форматирования.
+- `.github/workflows/ci.yml` — конвейер CI. Его мы разбираем в части VII.
+
+Нашли ошибку? Откройте issue.

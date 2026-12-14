@@ -1,0 +1,20 @@
+# Примеры книги «Rust для эпохи агентов» — один Cargo workspace.
+# Каждая папка — отдельный пакет, общая папка target/ лежит в корне.
+[workspace]
+resolver = "3"
+members = [
+    "ferris-walk", # главы 1–2
+]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85" # первая версия с редакцией 2024
+license = "MIT"
+publish = false
+
+# Общие правила линтеров. Пакет подключает их строкой `[lints] workspace = true`.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"

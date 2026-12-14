@@ -1,0 +1,4 @@
+# Версия компилятора, на которой проверены все примеры книги (глава 1, раздел 1.6).
+[toolchain]
+channel = "1.100"
+components = ["rustfmt", "clippy", "rust-analyzer", "rust-src"]
