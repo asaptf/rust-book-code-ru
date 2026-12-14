@@ -4,6 +4,7 @@
 resolver = "3"
 members = [
     "ferris-walk", # главы 1–2
+    "beach-map",   # глава 3
 ]
 
 [workspace.package]

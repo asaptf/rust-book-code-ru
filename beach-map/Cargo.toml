@@ -1,0 +1,11 @@
+[package]
+name = "beach-map"
+version = "0.1.0"
+description = "Карта пляжа: разбор координат краба из строки (глава 3)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
