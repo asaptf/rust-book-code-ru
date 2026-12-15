@@ -14,6 +14,7 @@
 git clone https://github.com/asaptf/rust-book-code-ru.git
 cd rust-book-code-ru
 cargo run -p ferris-walk      # запустить один пример
+cargo run -p word-freq -- word-freq/beach.txt   # пример с аргументом
 cargo test --workspace        # все тесты
 cargo clippy --workspace      # линтер
 ```
@@ -25,6 +26,7 @@ cargo clippy --workspace      # линтер
 | 1. Рабочее место | `ferris-walk` | Первый проект: проверяем установку |
 | 2. Редактор, который знает Rust | `ferris-walk` | Тот же проект: подсказки типов, тесты и отладчик в IDE |
 | 3. Rust вместе с агентом | `beach-map` | Разбор координат: типы и тесты написал человек, реализацию — агент |
+| 4. Hello, cargo | `word-freq` | Самые частые слова в файле: зависимость, библиотека и программа, debug и release |
 
 ## Как устроен репозиторий
 
