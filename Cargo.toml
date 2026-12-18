@@ -32,6 +32,7 @@ members = [
     "sellout",     # глава 28
     "ticketcodes", # глава 29
     "showtimes",   # глава 30
+    "ticketdesk",  # глава 31
 ]
 
 [workspace.package]

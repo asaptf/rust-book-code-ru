@@ -1,0 +1,16 @@
+[package]
+name = "ticketdesk"
+version = "0.1.0"
+description = "Касса после ревью: один замок на состояние, без удержания через .await (глава 31)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "time"] }
+
+[lints]
+workspace = true
