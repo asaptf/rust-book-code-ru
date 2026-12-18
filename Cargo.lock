@@ -250,6 +250,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "hallplan"
+version = "0.1.0"
+
+[[package]]
 name = "ids"
 version = "0.1.0"
 

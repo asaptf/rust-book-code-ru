@@ -1,0 +1,13 @@
+[package]
+name = "hallplan"
+version = "0.1.0"
+description = "Расписание залов с перерывом на уборку: задача, поставленная тестами (глава 33)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

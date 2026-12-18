@@ -34,6 +34,7 @@ members = [
     "showtimes",   # глава 30
     "ticketdesk",  # глава 31
     "pricelist",  # глава 32
+    "hallplan",  # глава 33
 ]
 
 [workspace.package]
