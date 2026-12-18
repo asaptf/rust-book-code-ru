@@ -1,0 +1,13 @@
+[package]
+name = "loyalclub"
+version = "0.1.0"
+description = "Три ошибки заимствования и как их чинить без clone, RefCell и 'static (глава 34)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
