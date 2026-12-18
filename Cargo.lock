@@ -7,6 +7,10 @@ name = "beach-map"
 version = "0.1.0"
 
 [[package]]
+name = "cinema"
+version = "0.1.0"
+
+[[package]]
 name = "ferris-walk"
 version = "0.1.0"
 

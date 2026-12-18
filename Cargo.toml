@@ -7,6 +7,7 @@ members = [
     "beach-map",   # глава 3
     "word-freq",   # глава 4
     "split-bill",  # глава 5
+    "cinema",      # глава 6
 ]
 
 [workspace.package]
@@ -21,3 +22,6 @@ unsafe_code = "forbid"
 
 [workspace.lints.clippy]
 dbg_macro = "warn"
+# Заглушки компилируются где угодно (их тип `!`) и падают только при запуске (глава 6).
+todo = "warn"
+unimplemented = "warn"

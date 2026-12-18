@@ -15,6 +15,7 @@ git clone https://github.com/asaptf/rust-book-code-ru.git
 cd rust-book-code-ru
 cargo run -p ferris-walk      # запустить один пример
 cargo run -p word-freq -- word-freq/beach.txt   # пример с аргументом
+cargo run -p cinema -- 4      # посадить в кино компанию из четырёх
 cargo test --workspace        # все тесты
 cargo clippy --workspace      # линтер
 ```
@@ -28,6 +29,7 @@ cargo clippy --workspace      # линтер
 | 3. Rust вместе с агентом | `beach-map` | Разбор координат: типы и тесты написал человек, реализацию — агент |
 | 4. Hello, cargo | `word-freq` | Самые частые слова в файле: зависимость, библиотека и программа, debug и release |
 | 5. Переменные, типы, выражения | `split-bill` | Делим счёт: копейки в `u64`, переполнение, `as` против `TryFrom`; примеры `overflow` и `casts` |
+| 6. Функции и управление потоком | `cinema` | Рассаживаем компанию в кинозале: `if` и `loop` как выражения, метки циклов, ранний выход, тип `!`; пример `labels` |
 
 ## Как устроен репозиторий
 

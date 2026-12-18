@@ -1,0 +1,11 @@
+[package]
+name = "cinema"
+version = "0.1.0"
+description = "Рассаживаем компанию в кинозале: функции, ветвления, циклы и метки (глава 6)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
