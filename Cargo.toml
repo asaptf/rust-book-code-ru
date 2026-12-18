@@ -6,6 +6,7 @@ members = [
     "ferris-walk", # главы 1–2
     "beach-map",   # глава 3
     "word-freq",   # глава 4
+    "split-bill",  # глава 5
 ]
 
 [workspace.package]

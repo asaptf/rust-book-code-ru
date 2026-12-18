@@ -1,0 +1,11 @@
+[package]
+name = "split-bill"
+version = "0.1.0"
+description = "Делим счёт в ресторане: деньги в копейках, без float и без `as` (глава 5)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
