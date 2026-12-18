@@ -1,0 +1,16 @@
+[package]
+name = "discounts"
+version = "0.1.0"
+description = "Скидка по строкам чека и чек в текст и обратно: свойства вместо примеров (глава 24)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1"
+
+[lints]
+workspace = true
