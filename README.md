@@ -52,6 +52,7 @@ cargo clippy --workspace      # линтер
 | 26. Фаззинг, Miri и мутационное тестирование | `seatspec` | Список мест одной строкой; цель фаззинга в `seatspec/fuzz` (nightly) |
 | 27. Бенчмарки и покрытие | `topchart` | Кассовый чарт из журнала продаж, бенчмарк на divan (`cargo bench -p topchart`) |
 | 28. Потоки, `Send` и `Sync` | `sellout` | Кассы в потоках продают места одного зала: `thread::scope`, `Mutex`, канал, атомик |
+| 29. Параллелизм данных | `ticketcodes` | Номера и коды билетов за день, последовательно и через rayon (`cargo bench -p ticketcodes`) |
 
 ## Как устроен репозиторий
 
