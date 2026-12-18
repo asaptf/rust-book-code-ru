@@ -9,6 +9,7 @@ members = [
     "split-bill",  # глава 5
     "cinema",      # глава 6
     "multiplex",   # глава 7
+    "box-office",  # глава 8
 ]
 
 [workspace.package]
