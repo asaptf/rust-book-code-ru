@@ -1,0 +1,13 @@
+[package]
+name = "till"
+version = "0.1.0"
+description = "Смешанный чек: Box<dyn Trait>, таблица виртуальных методов, перечисление вместо трейт-объекта (глава 16)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
