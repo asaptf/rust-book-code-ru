@@ -1,0 +1,13 @@
+[package]
+name = "seatspec"
+version = "0.1.0"
+description = "Список мест вида «A1-A4,Б7» для кассы: фаззинг и мутационное тестирование (глава 26)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
