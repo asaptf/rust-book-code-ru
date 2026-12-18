@@ -1,0 +1,11 @@
+[package]
+name = "tickets"
+version = "0.1.0"
+description = "Виды билетов и состояния мест: перечисления, match, Option (глава 11)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

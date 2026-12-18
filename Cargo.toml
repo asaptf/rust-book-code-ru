@@ -12,6 +12,7 @@ members = [
     "box-office",  # глава 8
     "marquee",     # глава 9
     "showtime",    # глава 10
+    "tickets",     # глава 11
 ]
 
 [workspace.package]
