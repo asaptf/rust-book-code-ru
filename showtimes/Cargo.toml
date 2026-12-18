@@ -1,0 +1,17 @@
+[package]
+name = "showtimes"
+version = "0.1.0"
+description = "Опрос кинотеатров о свободных местах: async, tokio, таймауты (глава 30)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+
+[lints]
+workspace = true

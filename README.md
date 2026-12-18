@@ -53,6 +53,7 @@ cargo clippy --workspace      # линтер
 | 27. Бенчмарки и покрытие | `topchart` | Кассовый чарт из журнала продаж, бенчмарк на divan (`cargo bench -p topchart`) |
 | 28. Потоки, `Send` и `Sync` | `sellout` | Кассы в потоках продают места одного зала: `thread::scope`, `Mutex`, канал, атомик |
 | 29. Параллелизм данных | `ticketcodes` | Номера и коды билетов за день, последовательно и через rayon (`cargo bench -p ticketcodes`) |
+| 30. Async | `showtimes` | Сводка свободных мест по сети кинотеатров на tokio: `JoinSet`, `timeout`, `spawn_blocking`, тест на паузе времени |
 
 ## Как устроен репозиторий
 
