@@ -87,6 +87,10 @@ name = "revenue"
 version = "0.1.0"
 
 [[package]]
+name = "seating"
+version = "0.1.0"
+
+[[package]]
 name = "showtime"
 version = "0.1.0"
 
