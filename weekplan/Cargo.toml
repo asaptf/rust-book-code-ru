@@ -1,0 +1,13 @@
+[package]
+name = "weekplan"
+version = "0.1.0"
+description = "Расписание на неделю после ревью: отмена, сдвиг и копирование дня без обхода проверок (глава 35)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
