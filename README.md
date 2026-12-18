@@ -36,6 +36,7 @@ cargo clippy --workspace      # линтер
 | 10. Структуры и методы | `showtime` | Сеанс: `Hall`, `Show`, сборщик `ShowBuilder`, деньги `Money` как newtype |
 | 11. Перечисления и `match` | `tickets` | Виды билетов и состояния мест: `enum`, исчерпывающий `match`, `Option` |
 | 12. Ошибки | `orders` | Заказы из файла: `Result`, `?`, свои ошибки на `thiserror`, `anyhow` в `main` |
+| 13. Коллекции | `bookings` | Афиша, брони и лист ожидания: `BTreeMap`, `HashMap`, `HashSet`, `VecDeque` |
 
 ## Как устроен репозиторий
 

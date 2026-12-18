@@ -1,0 +1,13 @@
+[package]
+name = "bookings"
+version = "0.1.0"
+description = "Брони, сеансы и лист ожидания: Vec, HashMap, BTreeMap, HashSet, VecDeque (глава 13)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
