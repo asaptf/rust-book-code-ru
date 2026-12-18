@@ -33,6 +33,10 @@ name = "ferris-walk"
 version = "0.1.0"
 
 [[package]]
+name = "ids"
+version = "0.1.0"
+
+[[package]]
 name = "loyalty"
 version = "0.1.0"
 

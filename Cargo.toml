@@ -21,6 +21,7 @@ members = [
     "afisha",      # глава 17
     "revenue",     # глава 18
     "loyalty",     # глава 19
+    "projector",   # глава 20
 ]
 
 [workspace.package]
