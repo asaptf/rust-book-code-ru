@@ -18,6 +18,7 @@ members = [
     "theater",     # глава 14
     "tariffs",     # глава 15
     "till",        # глава 16
+    "afisha",      # глава 17
 ]
 
 [workspace.package]
