@@ -26,6 +26,7 @@ members = [
     "refunds",     # глава 22
     "seating",     # глава 23
     "discounts",   # глава 24
+    "reminders",   # глава 25
 ]
 
 [workspace.package]

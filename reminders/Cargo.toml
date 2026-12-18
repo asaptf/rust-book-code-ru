@@ -1,0 +1,17 @@
+[package]
+name = "reminders"
+version = "0.1.0"
+description = "Напоминания о сеансе по SMS: фейки, моки и снимки в тестах (глава 25)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+insta = "1"
+mockall = "0.15"
+
+[lints]
+workspace = true
