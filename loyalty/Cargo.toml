@@ -1,0 +1,13 @@
+[package]
+name = "loyalty"
+version = "0.1.0"
+description = "Семейный бонусный счёт: Box, Rc и Weak, RefCell и Cell, и та же задача без них (глава 19)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
