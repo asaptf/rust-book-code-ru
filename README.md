@@ -35,6 +35,7 @@ cargo clippy --workspace      # линтер
 | 9. Строки и срезы | `marquee` | Табло над кассой: `String` и `&str`, UTF-8, срезы, `Cow`; примеры `lengths`, `concat` |
 | 10. Структуры и методы | `showtime` | Сеанс: `Hall`, `Show`, сборщик `ShowBuilder`, деньги `Money` как newtype |
 | 11. Перечисления и `match` | `tickets` | Виды билетов и состояния мест: `enum`, исчерпывающий `match`, `Option` |
+| 12. Ошибки | `orders` | Заказы из файла: `Result`, `?`, свои ошибки на `thiserror`, `anyhow` в `main` |
 
 ## Как устроен репозиторий
 

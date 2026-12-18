@@ -1,0 +1,15 @@
+[package]
+name = "orders"
+version = "0.1.0"
+description = "Заказы билетов из файла: Result, ?, свои типы ошибок, thiserror и anyhow (глава 12)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1"
+thiserror = "2"
+
+[lints]
+workspace = true
