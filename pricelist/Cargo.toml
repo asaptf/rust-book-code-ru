@@ -1,0 +1,27 @@
+[package]
+name = "pricelist"
+version = "0.1.0"
+description = "Прайс-лист, в котором правила для агента проверяет машина (глава 32)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+# Свои линты вместо `workspace = true`: две формы в одном пакете не сочетаются.
+# Общие линты workspace повторены, ниже — строгие, ради которых пакет и написан.
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+# Правила из AGENTS.md, которые может проверить машина.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+as_conversions = "deny"
+float_arithmetic = "deny"
