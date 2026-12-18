@@ -15,6 +15,10 @@ name = "ferris-walk"
 version = "0.1.0"
 
 [[package]]
+name = "multiplex"
+version = "0.1.0"
+
+[[package]]
 name = "split-bill"
 version = "0.1.0"
 

@@ -1,0 +1,11 @@
+[package]
+name = "multiplex"
+version = "0.1.0"
+description = "Залы любого размера на Vec: владение, перемещение, Clone и Drop (глава 7)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
