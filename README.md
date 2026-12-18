@@ -38,6 +38,7 @@ cargo clippy --workspace      # линтер
 | 12. Ошибки | `orders` | Заказы из файла: `Result`, `?`, свои ошибки на `thiserror`, `anyhow` в `main` |
 | 13. Коллекции | `bookings` | Афиша, брони и лист ожидания: `BTreeMap`, `HashMap`, `HashSet`, `VecDeque` |
 | 14. Модули, крейты, видимость | `theater` | Зал, разложенный по модулям: `mod`, `pub(crate)`, `pub use`, `#[non_exhaustive]` |
+| 15. Обобщения и трейты | `tariffs` | Чек на билеты, буфет и комбо: свой трейт, обобщённые функции, `Add`, `Sum`, `FromStr` |
 
 ## Как устроен репозиторий
 

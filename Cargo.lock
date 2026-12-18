@@ -82,6 +82,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "tariffs"
+version = "0.1.0"
+
+[[package]]
 name = "theater"
 version = "0.1.0"
 
@@ -107,6 +111,10 @@ dependencies = [
 
 [[package]]
 name = "tickets"
+version = "0.1.0"
+
+[[package]]
+name = "till"
 version = "0.1.0"
 
 [[package]]
