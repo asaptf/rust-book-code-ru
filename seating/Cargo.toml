@@ -1,0 +1,13 @@
+[package]
+name = "seating"
+version = "0.1.0"
+description = "Рассадка группы в зале: тесты пишет человек, реализацию агент (глава 23)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
