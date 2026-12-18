@@ -1,0 +1,11 @@
+[package]
+name = "marquee"
+version = "0.1.0"
+description = "Табло над кассой: String и &str, UTF-8, срезы, Cow (глава 9)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
