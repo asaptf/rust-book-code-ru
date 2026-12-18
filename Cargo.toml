@@ -15,6 +15,7 @@ members = [
     "tickets",     # глава 11
     "orders",      # глава 12
     "bookings",    # глава 13
+    "theater",     # глава 14
 ]
 
 [workspace.package]

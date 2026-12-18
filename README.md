@@ -37,6 +37,7 @@ cargo clippy --workspace      # линтер
 | 11. Перечисления и `match` | `tickets` | Виды билетов и состояния мест: `enum`, исчерпывающий `match`, `Option` |
 | 12. Ошибки | `orders` | Заказы из файла: `Result`, `?`, свои ошибки на `thiserror`, `anyhow` в `main` |
 | 13. Коллекции | `bookings` | Афиша, брони и лист ожидания: `BTreeMap`, `HashMap`, `HashSet`, `VecDeque` |
+| 14. Модули, крейты, видимость | `theater` | Зал, разложенный по модулям: `mod`, `pub(crate)`, `pub use`, `#[non_exhaustive]` |
 
 ## Как устроен репозиторий
 
