@@ -504,6 +504,10 @@ name = "seatspec"
 version = "0.1.0"
 
 [[package]]
+name = "sellout"
+version = "0.1.0"
+
+[[package]]
 name = "showtime"
 version = "0.1.0"
 
