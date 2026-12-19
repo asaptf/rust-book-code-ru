@@ -78,3 +78,13 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       # ticketdb объявляет свой rust-version 1.94 (sqlx 0.9), глава 39.
       - run: cargo check --workspace --all-targets --locked --exclude ticketdb
+
+  # Глава 43: seatmap собирается без std — для микроконтроллера и для WebAssembly.
+  targets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install
+      - run: rustup target add thumbv7em-none-eabihf wasm32-unknown-unknown
+      - run: cargo build -p seatmap --locked --no-default-features --target thumbv7em-none-eabihf
+      - run: cargo build -p seatmap --locked --no-default-features --target wasm32-unknown-unknown

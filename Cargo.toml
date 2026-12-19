@@ -44,6 +44,7 @@ members = [
     "checkout",  # глава 40
     "boxstats",  # глава 41
     "seatbits",  # глава 42
+    "seatmap",  # глава 43
 ]
 
 [workspace.package]

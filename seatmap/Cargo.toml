@@ -1,0 +1,17 @@
+[package]
+name = "seatmap"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Раскладка зала без стандартной библиотеки: для микроконтроллера и WebAssembly (глава 43)"
+
+[features]
+# std нужен только для печати в терминал (Layout::print). Без него крейт собирается для
+# микроконтроллера: cargo build -p seatmap --no-default-features --target thumbv7em-none-eabihf
+default = ["std"]
+std = []
+
+[lints]
+workspace = true

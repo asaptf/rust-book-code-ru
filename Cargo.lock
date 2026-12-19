@@ -1753,6 +1753,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "seatmap"
+version = "0.1.0"
+
+[[package]]
 name = "seatspec"
 version = "0.1.0"
 
