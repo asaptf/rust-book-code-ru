@@ -28,8 +28,9 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  # deny работает и по расписанию: база уязвимостей RustSec пополняется, и неизменный код
+  # может стать красным. Поэтому это единственные ворота, которые меняют ответ сами.
   deny:
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
