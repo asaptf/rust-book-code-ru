@@ -1,0 +1,11 @@
+[package]
+name = "seatclass"
+version = "0.4.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Категории мест и цены: публичный API, который проверяет cargo-semver-checks (глава 45)"
+
+[lints]
+workspace = true
