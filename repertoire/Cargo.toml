@@ -1,0 +1,21 @@
+[package]
+name = "repertoire"
+version = "0.1.0"
+description = "Веб-сервис на axum: сеансы в залах, ошибки в JSON, отказы экстракторов (глава 38)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = "0.8.9"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net"] }
+
+[dev-dependencies]
+serde_json = "1"
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+
+[lints]
+workspace = true
