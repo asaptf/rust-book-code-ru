@@ -1,0 +1,31 @@
+# Правила для зависимостей workspace примеров (глава 36).
+# Проверка: cargo deny check
+
+[graph]
+all-features = true
+
+[advisories]
+# Уязвимости и заброшенные крейты из базы RustSec — ошибка.
+ignore = []
+
+[licenses]
+# Лицензии, которые разрешены без вопросов. Новая лицензия в дереве — повод
+# прочитать её и решить, а не дописать сюда молча.
+allow = ["MIT", "Apache-2.0", "Unicode-3.0"]
+confidence-threshold = 0.9
+# Dev-зависимости тоже: их код выполняется в CI при `cargo test`.
+include-dev = true
+
+[bans]
+# Две версии одного крейта в дереве — предупреждение: часто это цена
+# обновления, но иногда признак забытой зависимости.
+multiple-versions = "warn"
+# `version = "*"` в Cargo.toml запрещено.
+wildcards = "deny"
+deny = []
+
+[sources]
+# Только crates.io: никаких git-зависимостей и чужих реестров.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

@@ -562,6 +562,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "salesreport"
+version = "0.1.0"
+
+[[package]]
 name = "seating"
 version = "0.1.0"
 dependencies = [
