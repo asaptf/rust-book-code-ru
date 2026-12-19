@@ -1,0 +1,18 @@
+[package]
+name = "ticketdb"
+version = "0.1.0"
+description = "sqlx и SQLite: миграции, проверяемые при компиляции запросы, идемпотентная продажа билетов под конкурентной нагрузкой (глава 39)"
+edition.workspace = true
+# sqlx 0.9 требует Rust 1.94, выше общего MSRV 1.85 (глава 39).
+rust-version = "1.94"
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros"] }
+
+[lints]
+workspace = true

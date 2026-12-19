@@ -76,4 +76,5 @@ jobs:
           echo "RUSTUP_TOOLCHAIN=$MSRV" >> "$GITHUB_ENV"
       - run: rustc --version
       - uses: Swatinem/rust-cache@v2
-      - run: cargo check --workspace --all-targets --locked
+      # ticketdb объявляет свой rust-version 1.94 (sqlx 0.9), глава 39.
+      - run: cargo check --workspace --all-targets --locked --exclude ticketdb

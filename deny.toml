@@ -12,7 +12,8 @@ ignore = []
 # Лицензии, которые разрешены без вопросов. Новая лицензия в дереве — повод
 # прочитать её и решить, а не дописать сюда молча.
 # BSD-3-Clause добавлена в главе 38: её требует matchit, маршрутизатор внутри axum.
-allow = ["MIT", "Apache-2.0", "Unicode-3.0", "BSD-3-Clause"]
+# Zlib добавлена в главе 39: её требует foldhash (через hashbrown) в sqlx.
+allow = ["MIT", "Apache-2.0", "Unicode-3.0", "BSD-3-Clause", "Zlib"]
 confidence-threshold = 0.9
 # Dev-зависимости тоже: их код выполняется в CI при `cargo test`.
 include-dev = true
