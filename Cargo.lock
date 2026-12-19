@@ -2249,6 +2249,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "ticketfmt"
+version = "0.1.0"
+
+[[package]]
 name = "tickets"
 version = "0.1.0"
 

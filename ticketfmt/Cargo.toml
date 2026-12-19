@@ -1,0 +1,15 @@
+[package]
+name = "ticketfmt"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Билеты кинотеатра: разбор строк кассы, цены, чеки; три ошибки, которые ловит только полный CI (глава 44)"
+
+[features]
+# Выгрузка билетов в CSV для бухгалтерии. CI проверяет крейт и с ней: cargo test --all-features
+csv = []
+
+[lints]
+workspace = true

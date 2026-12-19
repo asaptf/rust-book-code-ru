@@ -3,7 +3,7 @@
 # Что проверяем:
 #   fmt     — код отформатирован rustfmt;
 #   clippy  — линтер молчит (предупреждения считаются ошибками);
-#   test    — тесты проходят на Linux, macOS и Windows, на версии из
+#   test    — тесты (со всеми фичами) проходят на Linux, macOS и Windows, на версии из
 #             rust-toolchain.toml и на текущей stable;
 #   msrv    — код собирается на минимальной версии из Cargo.toml (rust-version).
 name: CI
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v5
       - run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
-      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 
   test:
     name: test (${{ matrix.os }}, ${{ matrix.toolchain }})
@@ -62,7 +62,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.toolchain }}
-      - run: cargo test --workspace --locked
+      - run: cargo test --workspace --all-features --locked
 
   msrv:
     runs-on: ubuntu-latest
@@ -77,7 +77,7 @@ jobs:
       - run: rustc --version
       - uses: Swatinem/rust-cache@v2
       # ticketdb объявляет свой rust-version 1.94 (sqlx 0.9), глава 39.
-      - run: cargo check --workspace --all-targets --locked --exclude ticketdb
+      - run: cargo check --workspace --all-targets --all-features --locked --exclude ticketdb
 
   # Глава 43: seatmap собирается без std — для микроконтроллера и для WebAssembly.
   targets:
