@@ -38,6 +38,7 @@ members = [
     "loyalclub",  # глава 34
     "weekplan",  # глава 35
     "salesreport",  # глава 36
+    "seance",  # глава 37
 ]
 
 [workspace.package]
