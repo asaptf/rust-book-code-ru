@@ -54,17 +54,18 @@ pub fn render(ticket: &Ticket) -> String {
     )
 }
 
-/// Путь к файлу чека: каталог и номер продажи. В Windows двоеточие в имени файла
-/// запрещено, поэтому номер вида `2026-12-19:17` записывается через дефис.
-#[cfg(windows)]
-pub fn receipt_path(dir: &Path, sale_id: &str) -> PathBuf {
-    dir.join(format!("{}.txt", sale_id.replace(':', "-")))
+/// Имя файла чека по номеру продажи. В Windows двоеточие в имени файла запрещено,
+/// поэтому там номер вида `2026-12-19:17` записывается через дефис.
+///
+/// Ветка для Windows выбрана через `cfg!(windows)`, а не `#[cfg(windows)]`: так обе ветки
+/// компилируются и тестируются на любой ОС (глава 45).
+fn receipt_file_name(sale_id: &str, windows: bool) -> String {
+    if windows { format!("{}.txt", sale_id.replace(':', "-")) } else { format!("{sale_id}.txt") }
 }
 
 /// Путь к файлу чека: каталог и номер продажи.
-#[cfg(not(windows))]
 pub fn receipt_path(dir: &Path, sale_id: &str) -> PathBuf {
-    dir.join(format!("{sale_id}.txt"))
+    dir.join(receipt_file_name(sale_id, cfg!(windows)))
 }
 
 /// Выгрузка в CSV для бухгалтерии.
@@ -107,6 +108,12 @@ pub mod csv {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn receipt_file_name_for_both_systems() {
+        assert_eq!(receipt_file_name("2026-12-19:17", true), "2026-12-19-17.txt");
+        assert_eq!(receipt_file_name("2026-12-19:17", false), "2026-12-19:17.txt");
+    }
 
     #[test]
     fn receipt_path_keeps_directory() {

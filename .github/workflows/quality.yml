@@ -17,7 +17,8 @@ on:
     - cron: "0 3 * * 6" # по субботам, ночью
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Событие в имени группы: ручной запуск по кнопке не отменяет проверку пуша.
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 permissions:
@@ -83,7 +84,9 @@ jobs:
           tool: cargo-fuzz
       - name: Пять минут фаззинга разбора схемы мест
         working-directory: seatspec
-        run: cargo fuzz run parse -- -max_total_time=300
+        # cargo-fuzz из install-action собран под musl и по умолчанию собирает цель под
+        # свою платформу; санитайзеру нужна glibc, поэтому цель задаём явно.
+        run: cargo fuzz run --target x86_64-unknown-linux-gnu parse -- -max_total_time=300
       - name: Падение — в артефакт, чтобы воспроизвести локально
         if: failure()
         uses: actions/upload-artifact@v4
@@ -105,7 +108,9 @@ jobs:
         with:
           tool: cargo-mutants
       - uses: Swatinem/rust-cache@v2
-      - run: cargo mutants -p ${{ matrix.package }} --no-shuffle
+      # main.rs исключён в .cargo/mutants.toml; --all-features — чтобы мутанты попали и в код
+      # под фичами (глава 44).
+      - run: cargo mutants -p ${{ matrix.package }} --all-features --no-shuffle
       - name: Отчёт
         if: always()
         uses: actions/upload-artifact@v4
