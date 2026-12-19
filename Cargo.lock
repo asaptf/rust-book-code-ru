@@ -1750,6 +1750,10 @@ name = "seatclass"
 version = "0.4.0"
 
 [[package]]
+name = "seatcodes"
+version = "0.2.0"
+
+[[package]]
 name = "seating"
 version = "0.1.0"
 dependencies = [

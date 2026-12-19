@@ -1,0 +1,16 @@
+[package]
+name = "seatcodes"
+version = "0.2.0"
+description = "Коды мест в зале: «A12» и диапазоны «A3-A6». Выпуск с несовместимым API (глава 47)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+readme = "README.md"
+# В архив для crates.io попадает только то, что перечислено. Новый файл в репозитории
+# (скрипт, .env, большие данные для тестов) сам туда не уедет.
+include = ["/src/**", "/tests/**", "/README.md", "/CHANGELOG.md"]
+# Примеры книги на crates.io не публикуются; настоящему крейту эта строка не нужна.
+publish = false
+
+[lints]
+workspace = true
