@@ -2,7 +2,8 @@
 #
 # Блокируют мерж — быстрые и без ложных тревог:
 #   deny    — лицензии, уязвимости и источники зависимостей (cargo-deny, глава 36);
-#   semver  — публичный API seatclass не сломан без новой версии (cargo-semver-checks).
+#   semver  — публичный API seatclass не сломан без новой версии (cargo-semver-checks);
+#   zizmor  — сами workflow не дают чужому коду секретов и прав (глава 49).
 #
 # Только сообщают — медленные или шумные, раз в неделю и по кнопке:
 #   miri, fuzz, mutants, coverage.
@@ -28,14 +29,26 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  # Workflow — тоже код, и агент правит его так же охотно, как Rust. zizmor ловит
+  # pull_request_target с чужим кодом, лишние права токена, непривязанные к хешу actions.
+  zizmor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: pipx run zizmor==1.33.1 --offline .github/workflows/
+
   # deny работает и по расписанию: база уязвимостей RustSec пополняется, и неизменный код
   # может стать красным. Поэтому это единственные ворота, которые меняют ответ сами.
   deny:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - run: rustup toolchain install
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
         with:
           tool: cargo-deny
       - run: cargo deny check
@@ -44,11 +57,12 @@ jobs:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
+          persist-credentials: false
           fetch-depth: 0 # нужна прошлая версия кода
       - run: rustup toolchain install
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
         with:
           tool: cargo-semver-checks
       - name: Публичный API seatclass против прошлого коммита
@@ -68,7 +82,9 @@ jobs:
     env:
       RUSTUP_TOOLCHAIN: nightly # Miri есть только в nightly
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - run: rustup toolchain install nightly --profile minimal --component miri
       - run: cargo miri test -p seatspec
 
@@ -78,9 +94,11 @@ jobs:
     env:
       RUSTUP_TOOLCHAIN: nightly # cargo-fuzz собирает с санитайзером, это nightly
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - run: rustup toolchain install nightly --profile minimal
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
         with:
           tool: cargo-fuzz
       - name: Пять минут фаззинга разбора схемы мест
@@ -90,7 +108,7 @@ jobs:
         run: cargo fuzz run --target x86_64-unknown-linux-gnu parse -- -max_total_time=300
       - name: Падение — в артефакт, чтобы воспроизвести локально
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: fuzz-artifacts
           path: seatspec/fuzz/artifacts/
@@ -103,18 +121,20 @@ jobs:
       matrix:
         package: [seatspec, seatclass, ticketfmt, refunds, reminders]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - run: rustup toolchain install
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
         with:
           tool: cargo-mutants
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       # main.rs исключён в .cargo/mutants.toml; --all-features — чтобы мутанты попали и в код
       # под фичами (глава 44).
       - run: cargo mutants -p ${{ matrix.package }} --all-features --no-shuffle
       - name: Отчёт
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mutants-${{ matrix.package }}
           path: mutants.out/
@@ -123,13 +143,15 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - run: rustup toolchain install
       - run: rustup component add llvm-tools
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
         with:
           tool: cargo-llvm-cov
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Покрытие строк — в сводку прогона
         shell: bash
         run: |

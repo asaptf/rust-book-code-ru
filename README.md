@@ -72,6 +72,7 @@ cargo clippy --workspace      # линтер
 | 46. Сборка и артефакты | `showboard` | Docker-образ на musl и `scratch`, остановка по SIGTERM, сборка из workspace |
 | 47. Релизы | `seatcodes` | несовместимый выпуск 0.2.0: `include`, CHANGELOG с рецептом миграции, README как doctest |
 | 48. Поставка в продакшен | `fares` | скидка за флагом: выключатель и список кинотеатров, перечитывание настроек на ходу, откат |
+| 49. Агент в конвейере | `.github/` | права только на чтение, actions по хешам, `persist-credentials: false`, `dependabot.yml`, задание `zizmor` |
 
 ## Как устроен репозиторий
 
@@ -79,7 +80,7 @@ cargo clippy --workspace      # линтер
   `target/` лежит рядом с ним.
 - Общие правила линтеров заданы в `[workspace.lints]` корневого `Cargo.toml`.
 - `rust-toolchain.toml` — версия компилятора, `rustfmt.toml` — настройки форматирования.
-- `.github/workflows/ci.yml` — конвейер CI (глава 44), `quality.yml` — ворота качества (глава 45). Задание `docker` в `ci.yml` проверяет образ из главы 46.
+- `.github/workflows/ci.yml` — конвейер CI (глава 44), `quality.yml` — ворота качества (глава 45). Задание `docker` в `ci.yml` проверяет образ из главы 46, задание `zizmor` в `quality.yml` — сами workflow (глава 49).
 - `AGENTS.md` — правила для ИИ-агентов, которые работают с этим кодом (глава 3).
   `CLAUDE.md` подключает его для Claude Code.
 
