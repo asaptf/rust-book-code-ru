@@ -1,0 +1,20 @@
+[package]
+name = "checkout"
+version = "0.1.0"
+description = "Наблюдаемость: спаны и события tracing, метрики metrics без персональных данных и с малым числом меток (глава 40)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+metrics = "0.25"
+tracing = "0.1"
+
+[dev-dependencies]
+metrics-exporter-prometheus = { version = "0.19", default-features = false }
+metrics-util = "0.21"
+tracing-subscriber = { version = "0.3", features = ["json"] }
+
+[lints]
+workspace = true
