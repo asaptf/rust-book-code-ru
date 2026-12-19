@@ -69,6 +69,7 @@ cargo clippy --workspace      # линтер
 | 43. WebAssembly и встраиваемые системы | `seatmap` | `no_std` с `alloc`, печать за фичей `std`, точные расстояния вместо `sqrt`, старая версия как эталон |
 | 44. Конвейер с нуля | `ticketfmt` | три ошибки, которые видит только полный CI: Windows, фича, минимальная версия |
 | 45. Ворота качества | `seatclass` | публичный API под `cargo-semver-checks`, `#[non_exhaustive]`; `quality.yml` |
+| 46. Сборка и артефакты | `showboard` | Docker-образ на musl и `scratch`, остановка по SIGTERM, сборка из workspace |
 
 ## Как устроен репозиторий
 
@@ -76,7 +77,7 @@ cargo clippy --workspace      # линтер
   `target/` лежит рядом с ним.
 - Общие правила линтеров заданы в `[workspace.lints]` корневого `Cargo.toml`.
 - `rust-toolchain.toml` — версия компилятора, `rustfmt.toml` — настройки форматирования.
-- `.github/workflows/ci.yml` — конвейер CI (глава 44), `quality.yml` — ворота качества (глава 45).
+- `.github/workflows/ci.yml` — конвейер CI (глава 44), `quality.yml` — ворота качества (глава 45). Задание `docker` в `ci.yml` проверяет образ из главы 46.
 - `AGENTS.md` — правила для ИИ-агентов, которые работают с этим кодом (глава 3).
   `CLAUDE.md` подключает его для Claude Code.
 

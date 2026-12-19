@@ -47,6 +47,7 @@ members = [
     "seatmap",  # глава 43
     "ticketfmt",  # глава 44
     "seatclass",  # глава 45
+    "showboard",  # глава 46
 ]
 
 [workspace.package]

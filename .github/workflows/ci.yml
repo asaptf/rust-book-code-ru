@@ -5,7 +5,9 @@
 #   clippy  — линтер молчит (предупреждения считаются ошибками);
 #   test    — тесты (со всеми фичами) проходят на Linux, macOS и Windows, на версии из
 #             rust-toolchain.toml и на текущей stable;
-#   msrv    — код собирается на минимальной версии из Cargo.toml (rust-version).
+#   msrv    — код собирается на минимальной версии из Cargo.toml (rust-version);
+#   targets — seatmap собирается без std (глава 43);
+#   docker  — образ табло собирается, отвечает и останавливается по SIGTERM (глава 46).
 name: CI
 
 on:
@@ -88,3 +90,23 @@ jobs:
       - run: rustup target add thumbv7em-none-eabihf wasm32-unknown-unknown
       - run: cargo build -p seatmap --locked --no-default-features --target thumbv7em-none-eabihf
       - run: cargo build -p seatmap --locked --no-default-features --target wasm32-unknown-unknown
+
+  # Глава 46: образ табло собирается, отвечает снаружи контейнера и останавливается
+  # по SIGTERM сразу, а не через 10 секунд, когда Docker теряет терпение.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -f showboard/Dockerfile -t showboard .
+      - name: Образ отвечает и останавливается по сигналу
+        shell: bash
+        run: |
+          docker run -d --name showboard -p 8080:8080 showboard
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/health
+          start=$(date +%s)
+          docker stop showboard
+          took=$(( $(date +%s) - start ))
+          code=$(docker inspect showboard --format '{{.State.ExitCode}}')
+          docker logs showboard
+          echo "остановка: $took с, код выхода: $code"
+          test "$code" = 0 && test "$took" -lt 5

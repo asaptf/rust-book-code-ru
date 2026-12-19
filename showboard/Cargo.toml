@@ -1,0 +1,17 @@
+[package]
+name = "showboard"
+version = "0.2.0"
+description = "Табло сеансов в Docker-образе: musl, пустой образ, SIGTERM, сборка под чужую платформу (глава 46)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+axum = "0.8.9"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net", "fs", "io-util", "signal"] }
+
+[lints]
+workspace = true
