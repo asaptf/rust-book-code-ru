@@ -71,6 +71,7 @@ cargo clippy --workspace      # линтер
 | 45. Ворота качества | `seatclass` | публичный API под `cargo-semver-checks`, `#[non_exhaustive]`; `quality.yml` |
 | 46. Сборка и артефакты | `showboard` | Docker-образ на musl и `scratch`, остановка по SIGTERM, сборка из workspace |
 | 47. Релизы | `seatcodes` | несовместимый выпуск 0.2.0: `include`, CHANGELOG с рецептом миграции, README как doctest |
+| 48. Поставка в продакшен | `fares` | скидка за флагом: выключатель и список кинотеатров, перечитывание настроек на ходу, откат |
 
 ## Как устроен репозиторий
 

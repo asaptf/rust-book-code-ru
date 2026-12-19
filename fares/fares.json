@@ -1,0 +1,11 @@
+{
+  "cinemas": {
+    "aurora": 450,
+    "neva": 500,
+    "zvezda": 380
+  },
+  "tuesday_discount": {
+    "enabled": false,
+    "cinemas": ["aurora"]
+  }
+}
