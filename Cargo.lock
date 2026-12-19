@@ -1739,6 +1739,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "seatbits"
+version = "0.1.0"
+dependencies = [
+ "cc",
+]
+
+[[package]]
 name = "seating"
 version = "0.1.0"
 dependencies = [
