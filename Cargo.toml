@@ -42,6 +42,7 @@ members = [
     "repertoire",  # глава 38
     "ticketdb",  # глава 39
     "checkout",  # глава 40
+    "boxstats",  # глава 41
 ]
 
 [workspace.package]
