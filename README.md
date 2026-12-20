@@ -70,7 +70,7 @@ cargo clippy --workspace      # линтер
 | 44. Конвейер с нуля | `ticketfmt` | три ошибки, которые видит только полный CI: Windows, фича, минимальная версия |
 | 45. Ворота качества | `seatclass` | публичный API под `cargo-semver-checks`, `#[non_exhaustive]`; `quality.yml` |
 | 46. Сборка и артефакты | `showboard` | Docker-образ на musl и `scratch`, остановка по SIGTERM, сборка из workspace |
-| 47. Релизы | `seatcodes` | несовместимый выпуск 0.2.0: `include`, CHANGELOG с рецептом миграции, README как doctest |
+| 47. Выпуски | `seatcodes` | несовместимый выпуск 0.2.0: `include`, CHANGELOG с рецептом миграции, README как doctest |
 | 48. Поставка в продакшен | `fares` | скидка за флагом: выключатель и список кинотеатров, перечитывание настроек на ходу, откат |
 | 49. Агент в конвейере | `.github/` | права только на чтение, actions по хешам, `persist-credentials: false`, `dependabot.yml`, задание `zizmor` |
 
