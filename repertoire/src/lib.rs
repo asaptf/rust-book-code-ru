@@ -53,7 +53,7 @@ impl fmt::Display for AddError {
             AddError::BadStart => write!(f, "начало сеанса должно быть вида 2026-12-19 19:30"),
             AddError::NoFilm => write!(f, "не указан фильм"),
             AddError::BadNumber => {
-                write!(f, "зал и длительность должны быть положительными, сеанс короче суток")
+                write!(f, "зал и длительность должны быть положительными, сеанс не длиннее суток")
             }
             AddError::Overlap { with } => write!(f, "зал занят: пересечение с сеансом {with}"),
         }
